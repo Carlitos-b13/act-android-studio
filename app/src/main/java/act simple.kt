@@ -6,14 +6,19 @@ fun main() {
     // Variable que sí cambia
     var edad = 21
 
-    // Lista de materias
-    val materias = listOf(
+    // Lista mutable de materias
+    val materias = mutableListOf(
         "Desarrollo de Backend III",
         "Desarrollo de Apps Móviles I",
         "Desarrollo de Frontend II",
         "Programación Funcional",
         "Programación Orientada a Pruebas"
     )
+
+    // Agregar materias
+    materias.add("Patrones de Diseño")
+    materias.add("Desarrollo de Frontend I")
+
 
     // Nombre y edad
     println("Hola, soy $nombre y tengo $edad años")
@@ -25,6 +30,7 @@ fun main() {
         println("La edad es impar")
     }
 
+    // Mostrar materias
     println("Materias:")
 
     for (materia in materias) {
@@ -55,5 +61,61 @@ fun main() {
         println("No se aplicó descuento")
         println("Total: $total")
     }
-}
 
+    // Set de hobbies
+    val hobbies = setOf(
+        "Videojuegos",
+        "Fútbol",
+        "Música",
+        "Ir a correr",
+        "Ver películas y series",
+        "Gym"
+    )
+
+    // Mostrar hobbies
+    println("Hobbies:")
+    println(hobbies)
+
+    // Mostrar cantidad de hobbies
+    println("Cantidad de hobbies: ${hobbies.size}")
+
+    // Mapa del estudiante
+    val estudiante = mapOf(
+        "Nombre" to "Carlos",
+        "Carrera" to "Ing. Desarrollo de Software",
+        "Escuela" to "Cesun"
+    )
+
+    println(estudiante)
+
+    println("Mi nombre es: ${estudiante["Nombre"]}")
+
+    // Mapa de países y capitales
+    val paises = mapOf(
+        "México" to "Ciudad de México",
+        "España" to "Madrid",
+        "Francia" to "París",
+        "Argentina" to "Buenos Aires",
+        "Japón" to "Tokio"
+    )
+
+// Seleccionar un país
+    println("Escribe un país:")
+    val paisSeleccionado = readLine()
+
+    if (paises.containsKey(paisSeleccionado)) {
+
+        println("La capital de $paisSeleccionado es ${paises[paisSeleccionado]}")
+
+    } else {
+
+        println("Ese país no está en la lista")
+    }
+
+// Mostrar solo los países
+    println("Lista de países:")
+
+    for (pais in paises.keys) {
+        println(pais)
+    }
+}
